@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proyecto Final JS - Astronomía / Medio Ambiente / Salud</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#071022 0%, #092034 60%);color:#e6eef8}
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    header h1{margin:0;font-size:20px}
+    nav.menu{display:flex;gap:8px;margin:18px 0}
+    nav.menu a{background:var(--glass);padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none}
+    nav.menu a.active{background:linear-gradient(90deg,var(--accent),#7dd3fc);color:#06202a}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    main.section{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px}
+    aside.card{background:var(--card);padding:14px;border-radius:12px;min-height:200px}
+    .area{margin-bottom:18px}
+    .exercise{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;margin-bottom:10px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text], input[type=number], select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#022;cursor:pointer}
+    p.result{background:rgba(0,0,0,0.25);padding:8px;border-radius:8px;color:#e6eef8}
+    small.muted{color:var(--muted)}
+    .row{display:flex;gap:8px}
+    .list{max-height:120px;overflow:auto;padding:8px;background:rgba(0,0,0,0.12);border-radius:8px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .mini{font-size:12px;color:var(--muted)}
+    img.thumb{max-width:100%;border-radius:8px;margin-top:8px}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Proyecto Final JS — Astronomía · Medio Ambiente · Salud</h1>
+      <div class="mini">Refactorizado por: <strong>Tu Nombre</strong></div>
+    </header>
+
+    <nav class="menu">
+      <a href="#astronomia" class="active">Astronomía</a>
+      <a href="#ambiente">Medio Ambiente</a>
+      <a href="#salud">Salud</a>
+    </nav>
+
+    <div class="grid">
+      <main class="section">
+
+        <!-- ASTRONOMÍA -->
+        <section id="astronomia" class="area">
+          <h2>Astronomía</h2>
+
+          <!-- 1 IF: Clasificación brillo -->
+          <div class="exercise" id="astro1">
+            <h3>1. IF — Clasificación de brillo estelar (magnitud)</h3>
+            <label>Magnitud aparente (puede ser negativa):</label>
+            <input id="magInput" type="number" step="0.01" placeholder="Ej: -1.46" />
+            <div class="row" style="margin-top:8px;">
+              <button onclick="clasificarBrillo()">Evaluar</button>
+              <button onclick="limpiar('magInput','magResult')">Limpiar</button>
+            </div>
+            <p id="magResult" class="result"></p>
+            <small class="muted">PLUS: Indica si es visible a simple vista y en entorno urbano/campo.</small>
+          </div>
+
+          <!-- 2 FOR: Distancias de planetas -->
+          <div class="exercise" id="astro2">
+            <h3>2. FOR — Registrar distancias de planetas (millones km)</h3>
+            <label>Lista separada por comas (ej: 57.9,108.2,227.9):</label>
+            <input id="distInput" type="text" placeholder="Ingresar distancias" />
+            <div class="row" style="margin-top:8px;">
+              <button onclick="procesarDistancias()">Calcular</button>
+              <button onclick="limpiar('distInput','distResult')">Limpiar</button>
+            </div>
+            <p id="distResult" class="result"></p>
+            <small class="muted">PLUS: muestra min, max y cuantos > promedio.</small>
+          </div>
+
+          <!-- 3 WHILE: Cráteres lunares -->
+          <div class="exercise" id="astro3">
+            <h3>3. WHILE — Contar cráteres lunares grandes</h3>
+            <label>Ingrese diametros (km) separados por comas. Escriba 0 o deje vacío para detener.</label>
+            <input id="craterInput" type="text" placeholder="Ej: 12,55,102,0" />
+            <div class="row" style="margin-top:8px;">
+              <button onclick="contarCrateres()">Contar</button>
+              <button onclick="limpiar('craterInput','craterResult')">Limpiar</button>
+            </div>
+            <p id="craterResult" class="result"></p>
+            <small class="muted">PLUS: promedio y cuántos >100 km.</small>
+          </div>
+
+          <!-- 4 SWITCH: Cuerpo celeste -->
+          <div class="exercise" id="astro4">
+            <h3>4. SWITCH — Identificar cuerpo celeste</h3>
+            <label>Código (1-5): 1=estrella,2=planeta,3=cometa,4=asteroide,5=galaxia</label>
+            <input id="cuerpoInput" type="number" min="1" max="5" />
+            <div class="row" style="margin-top:8px;">
+              <button onclick="identificarCuerpo()">Identificar</button>
+              <button onclick="limpiar('cuerpoInput','cuerpoResult')">Limpiar</button>
+            </div>
+            <p id="cuerpoResult" class="result"></p>
+            <small class="muted">PLUS: breve descripción e imagen representativa.</small>
+          </div>
+
+          <!-- 5 DO WHILE: Niveles de luz -->
+          <div class="exercise" id="astro5">
+            <h3>5. DO WHILE — Registro de niveles de luz (lux)</h3>
+            <label>Lista de valores lux separados por comas (escriba 'no' para detener — no necesario en este input)</label>
+            <input id="luxInput" type="text" placeholder="Ej: 1,0.5,10,3" />
+            <div class="row" style="margin-top:8px;">
+              <button onclick="registroLux()">Procesar</button>
+              <button onclick="limpiar('luxInput','luxResult')">Limpiar</button>
+            </div>
+            <p id="luxResult" class="result"></p>
+            <small class="muted">PLUS: rango y clasificación (noche profunda, semi, día)</small>
+          </div>
+
+        </section>
+
+        <!-- MEDIO AMBIENTE -->
+        <section id="ambiente" class="area">
+          <h2>Medio Ambiente</h2>
+
+          <!-- 1 IF AQI -->
+          <div class="exercise" id="amb1">
+            <h3>1. IF — Clasificación de calidad del aire (AQI)</h3>
+            <label>Valor AQI:</label>
+            <input id="aqiInput" type="number" />
+            <div class="row" style="margin-top:8px;"><button onclick="clasificarAQI()">Evaluar</button><button onclick="limpiar('aqiInput','aqiResult')">Limpiar</button></div>
+            <p id="aqiResult" class="result"></p>
+            <small class="muted">PLUS: recomendaciones (usar mascarilla, evitar ejercicio).</small>
+          </div>
+
+          <!-- 2 FOR ruido -->
+          <div class="exercise" id="amb2">
+            <h3>2. FOR — Registrar niveles de ruido (dB)</h3>
+            <label>Valores separados por comas:</label>
+            <input id="noiseInput" type="text" placeholder="Ej: 45,60,70" />
+            <div class="row" style="margin-top:8px;"><button onclick="procesarRuido()">Procesar</button><button onclick="limpiar('noiseInput','noiseResult')">Limpiar</button></div>
+            <p id="noiseResult" class="result"></p>
+            <small class="muted">PLUS: max, min y clasificación zona.</small>
+          </div>
+
+          <!-- 3 WHILE focos de calor -->
+          <div class="exercise" id="amb3">
+            <h3>3. WHILE — Contar focos de calor (>45°C)</h3>
+            <label>Temperaturas separadas por comas (0 para detener):</label>
+            <input id="heatInput" type="text" placeholder="Ej: 34,46,47,0" />
+            <div class="row" style="margin-top:8px;"><button onclick="contarFocos()">Contar</button><button onclick="limpiar('heatInput','heatResult')">Limpiar</button></div>
+            <p id="heatResult" class="result"></p>
+            <small class="muted">PLUS: % de focos peligrosos.</small>
+          </div>
+
+          <!-- 4 SWITCH residuo -->
+          <div class="exercise" id="amb4">
+            <h3>4. SWITCH — Clasificación tipo de residuo</h3>
+            <label>Código 1-4: 1=orgánico,2=plástico,3=papel/cartón,4=vidrio</label>
+            <input id="residuoInput" type="number" min="1" max="4" />
+            <div class="row" style="margin-top:8px;"><button onclick="clasificarResiduo()">Clasificar</button><button onclick="limpiar('residuoInput','residuoResult')">Limpiar</button></div>
+            <p id="residuoResult" class="result"></p>
+            <small class="muted">PLUS: contenedor sugerido y tips reciclaje.</small>
+          </div>
+
+          <!-- 5 DO WHILE niveles del rio -->
+          <div class="exercise" id="amb5">
+            <h3>5. DO WHILE — Monitoreo niveles del río</h3>
+            <label>Niveles en metros separados por comas (escriba 'no' para detener):</label>
+            <input id="riverInput" type="text" placeholder="Ej: 2.1,2.5,3.2,3.5" />
+            <div class="row" style="margin-top:8px;"><button onclick="monitorRiver()">Monitorear</button><button onclick="limpiar('riverInput','riverResult')">Limpiar</button></div>
+            <p id="riverResult" class="result"></p>
+            <small class="muted">PLUS: tendencia (sube/baja/estable).</small>
+          </div>
+
+        </section>
+
+        <!-- SALUD -->
+        <section id="salud" class="area">
+          <h2>Salud</h2>
+
+          <!-- 1 IF presión arterial -->
+          <div class="exercise" id="sal1">
+            <h3>1. IF — Clasificación presión arterial</h3>
+            <label>Sistólica:</label>
+            <input id="sysInput" type="number" />
+            <label>Diastólica:</label>
+            <input id="diaInput" type="number" />
+            <div class="row" style="margin-top:8px;"><button onclick="clasificarPresion()">Clasificar</button><button onclick="limpiarMultiple(['sysInput','diaInput'],'presionResult')">Limpiar</button></div>
+            <p id="presionResult" class="result"></p>
+            <small class="muted">PLUS: riesgo estimado y recomendación básica.</small>
+          </div>
+
+          <!-- 2 FOR temperatura pacientes -->
+          <div class="exercise" id="sal2">
+            <h3>2. FOR — Registrar temperatura de varios pacientes</h3>
+            <label>Temperaturas separadas por comas:</label>
+            <input id="tempsInput" type="text" placeholder="Ej: 36.7,38.2,39" />
+            <div class="row" style="margin-top:8px;"><button onclick="procesarTemps()">Procesar</button><button onclick="limpiar('tempsInput','tempsResult')">Limpiar</button></div>
+            <p id="tempsResult" class="result"></p>
+            <small class="muted">PLUS: contar fiebre y max.</small>
+          </div>
+
+          <!-- 3 WHILE contar fiebre -->
+          <div class="exercise" id="sal3">
+            <h3>3. WHILE — Contar pacientes con fiebre (>=38°C)</h3>
+            <label>Ingresar temperaturas separadas por comas (0 para detener):</label>
+            <input id="feverInput" type="text" placeholder="Ej: 37.2,38.5,39,0" />
+            <div class="row" style="margin-top:8px;"><button onclick="contarFiebre()">Contar</button><button onclick="limpiar('feverInput','feverResult')">Limpiar</button></div>
+            <p id="feverResult" class="result"></p>
+            <small class="muted">PLUS: cuántos en rango 39–40°C (fiebre alta).</small>
+          </div>
+
+          <!-- 4 SWITCH TRIAGE -->
+          <div class="exercise" id="sal4">
+            <h3>4. SWITCH — Clasificación de TRIAGE (1-4)</h3>
+            <label>Código 1-4:</label>
+            <input id="triageInput" type="number" min="1" max="4" />
+            <div class="row" style="margin-top:8px;"><button onclick="clasificarTriage()">Clasificar</button><button onclick="limpiar('triageInput','triageResult')">Limpiar</button></div>
+            <p id="triageResult" class="result"></p>
+            <small class="muted">PLUS: tiempo estimado de atención.</small>
+          </div>
+
+          <!-- 5 DO WHILE SpO2 -->
+          <div class="exercise" id="sal5">
+            <h3>5. DO WHILE — Repetir mediciones SpO2</h3>
+            <label>Valores SpO2 separados por comas (escriba 'no' para detener):</label>
+            <input id="spo2Input" type="text" placeholder="Ej: 98,96,89" />
+            <div class="row" style="margin-top:8px;"><button onclick="procesarSpO2()">Procesar</button><button onclick="limpiar('spo2Input','spo2Result')">Limpiar</button></div>
+            <p id="spo2Result" class="result"></p>
+            <small class="muted">PLUS: alerta si < 90% y rango min/max.</small>
+          </div>
+
+        </section>
+
+      </main>
+
+      <aside class="card">
+        <h3>Guía rápida</h3>
+        <ul class="mini">
+          <li>Usa comas para múltiples entradas.</li>
+          <li>Los resultados aparecen abajo de cada ejercicio (sin alert()).</li>
+          <li>PLUS: funcionalidades adicionales implementadas en cada ejercicio.</li>
+        </ul>
+        
+
+    <footer>
+      <div class="mini">DARKBYEX: <strong>THE FUTURE IS NOW.</strong></div>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS: Todas las funciones implementadas -->
+  <script>
+    // Utilidades
+    function limpiar(inputId, resultId){
+      const el=document.getElementById(inputId); if(el) el.value='';
+      const r=document.getElementById(resultId); if(r) r.textContent='';
+    }
+    function limpiarMultiple(ids, resultId){ ids.forEach(id=>{const e=document.getElementById(id); if(e) e.value=''}); const r=document.getElementById(resultId); if(r) r.textContent=''; }
+
+    // ---------- ASTRONOMÍA ----------
+    function clasificarBrillo(){
+      const v=parseFloat(document.getElementById('magInput').value);
+      const out=document.getElementById('magResult'); if(isNaN(v)){out.textContent='Ingrese un número válido.';return}
+      let clas='';
+      // magnitud aparente: más negativo = más brillante
+      if(v<=-1) clas='Extremadamente brillante';
+      else if(v<=0.5) clas='Muy brillante';
+      else if(v<=3) clas='Brillante';
+      else if(v<=6.5) clas='Débil pero visible a simple vista';
+      else clas='No visible a simple vista';
+
+      // plus: visibilidad según entorno
+      let vis='';
+      if(v<=6.5){
+        if(v<=2) vis='Visible incluso en ciudad con contaminación lum.'; else vis='Visible en campo, difícil en ciudad.'
+      } else vis='No visible sin instrumentos.'
+
+      out.innerHTML = `Clasificación: <strong>${clas}</strong>. ${vis} (magnitud: ${v}).`;
+    }
+
+    function procesarDistancias(){
+      const raw=document.getElementById('distInput').value.trim();
+      const out=document.getElementById('distResult'); if(!raw){out.textContent='Ingrese valores separados por comas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No se detectaron números.';return}
+      let sum=0; let min=Infinity, max=-Infinity; let countAbove=0;
+      for(let d of arr){sum+=d; if(d<min) min=d; if(d>max) max=d}
+      const avg = sum/arr.length;
+      for(let d of arr) if(d>avg) countAbove++;
+      out.innerHTML = `N=${arr.length} — Promedio: ${avg.toFixed(2)} millones km. Mín: ${min} — Máx: ${max}. Cant. > promedio: ${countAbove}.`;
+    }
+
+    function contarCrateres(){
+      const raw=document.getElementById('craterInput').value.trim(); const out=document.getElementById('craterResult');
+      if(!raw){out.textContent='Ingrese diámetros separados por comas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      // Simular read-until-0: stop at first 0 if present
+      const stopIndex = arr.indexOf(0);
+      const use = stopIndex===-1? arr : arr.slice(0, stopIndex);
+      let count=0; let giant=0; let sum=0;
+      for(let d of use){ sum+=d; if(d>50) count++; if(d>100) giant++ }
+      const avg = use.length? (sum/use.length).toFixed(2) : 'N/A';
+      out.innerHTML = `Registrados ${use.length} cráteres. >50 km: ${count}. >100 km (gigantes): ${giant}. Diámetro promedio: ${avg} km.`;
+    }
+
+    function identificarCuerpo(){
+      const code=parseInt(document.getElementById('cuerpoInput').value); const out=document.getElementById('cuerpoResult');
+      if(isNaN(code)){out.textContent='Ingrese código 1-5.';return}
+      let name='', desc='', img='';
+      switch(code){
+        case 1: name='Estrella'; desc='Cuerpo celeste que genera luz propia por fusión nuclear.'; img='https://upload.wikimedia.org/wikipedia/commons/c/c3/Sun_white.svg'; break;
+        case 2: name='Planeta'; desc='Cuerpo que orbita una estrella y tiene masa suficiente para ser esférico.'; img='https://upload.wikimedia.org/wikipedia/commons/e/e1/Planet_icon.svg'; break;
+        case 3: name='Cometa'; desc='Pequeño cuerpo helado que desarrolla coma y cola al acercarse al Sol.'; img='https://upload.wikimedia.org/wikipedia/commons/7/7c/Comet_icon.svg'; break;
+        case 4: name='Asteroide'; desc='Roca espacial, generalmente en el cinturón principal.'; img='https://upload.wikimedia.org/wikipedia/commons/4/4b/Asteroid_icon.svg'; break;
+        case 5: name='Galaxia'; desc='Sistema masivo de estrellas, gas y polvo unido por gravedad.'; img='https://upload.wikimedia.org/wikipedia/commons/0/02/Spiral_galaxy.png'; break;
+        default: out.textContent='Código fuera de rango (1-5).'; return;
+      }
+      out.innerHTML = `<strong>${name}</strong> — ${desc} <br><img src="${img}" alt="${name}" class="thumb"/>`;
+    }
+
+    function registroLux(){
+      const raw=document.getElementById('luxInput').value.trim(); const out=document.getElementById('luxResult');
+      if(!raw){out.textContent='Ingrese valores de lux separados por comas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const min=Math.min(...arr); const max=Math.max(...arr); const avg=(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2);
+      // clasificación basada en lux
+      let cls='';
+      if(max<1) cls='Noche profunda';
+      else if(max<10) cls='Noche/astro';
+      else if(max<100) cls='Interior/crepúsculo';
+      else cls='Día o luz artificial alta';
+      out.innerHTML = `N=${arr.length}. Min: ${min} lux — Max: ${max} lux — Promedio: ${avg} lux. Clasificación: ${cls}.`;
+    }
+
+    // ---------- MEDIO AMBIENTE ----------
+    function clasificarAQI(){
+      const v=parseInt(document.getElementById('aqiInput').value); const out=document.getElementById('aqiResult');
+      if(isNaN(v)){out.textContent='Ingrese un AQI válido.';return}
+      let cat='', rec='';
+      if(v<=50){cat='Bueno'; rec='Actividad normal.'}
+      else if(v<=100){cat='Moderado'; rec='Personas sensibles: reducir ejercicio intenso.'}
+      else if(v<=150){cat='Dañino para sensibles'; rec='Evitar ejercicio al aire libre.'}
+      else if(v<=200){cat='Dañino'; rec='Reducir exposición, usar mascarilla.'}
+      else if(v<=300){cat='Muy dañino'; rec='Evitar actividades al aire libre. Considerar mascarilla N95.'}
+      else {cat='Peligroso'; rec='Permanecer en interiores, seguir indicaciones sanitarias.'}
+      out.innerHTML = `<strong>${cat}</strong> (AQI=${v}). Recomendación: ${rec}`;
+    }
+
+    function procesarRuido(){
+      const raw=document.getElementById('noiseInput').value.trim(); const out=document.getElementById('noiseResult');
+      if(!raw){out.textContent='Ingrese valores en dB.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const max=Math.max(...arr); const min=Math.min(...arr); const avg=(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1);
+      let zone='Zona tranquila'; if(avg>65) zone='Zona ruidosa'; else if(avg>50) zone='Zona moderadamente ruidosa';
+      out.innerHTML = `N=${arr.length}. Prom: ${avg} dB — Min: ${min} — Max: ${max}. ${zone}.`;
+    }
+
+    function contarFocos(){
+      const raw=document.getElementById('heatInput').value.trim(); const out=document.getElementById('heatResult');
+      if(!raw){out.textContent='Ingrese temperaturas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const stopIndex = arr.indexOf(0); const use = stopIndex===-1? arr : arr.slice(0, stopIndex);
+      let count=0; for(let t of use) if(t>45) count++;
+      const pct = use.length? ((count/use.length)*100).toFixed(1) : 0;
+      out.innerHTML = `Registrados ${use.length} lecturas. Focos >45°C: ${count} (${pct}%).`;
+    }
+
+    function clasificarResiduo(){
+      const code=parseInt(document.getElementById('residuoInput').value); const out=document.getElementById('residuoResult');
+      if(isNaN(code)){out.textContent='Ingrese código 1-4.';return}
+      let tipo='', cont='';
+      switch(code){
+        case 1: tipo='Orgánico'; cont='Contenedor marrón/verde. Compostaje si es posible.'; break;
+        case 2: tipo='Plástico'; cont='Contenedor amarillo. Lavar antes de reciclar.'; break;
+        case 3: tipo='Papel/Cartón'; cont='Contenedor azul. Aplastar cajas.'; break;
+        case 4: tipo='Vidrio'; cont='Contenedor verde/amarillo según región. No romper.'; break;
+        default: out.textContent='Código fuera de rango.'; return;
+      }
+      out.innerHTML = `<strong>${tipo}</strong>. ${cont}`;
+    }
+
+    function monitorRiver(){
+      const raw=document.getElementById('riverInput').value.trim(); const out=document.getElementById('riverResult');
+      if(!raw){out.textContent='Ingrese niveles en metros.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const max=Math.max(...arr); const min=Math.min(...arr); const avg=(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2);
+      // Alerta si supera 3 m
+      const alertMsg = max>3 ? `ALERTA: nivel máximo ${max} m > 3 m (riesgo de inundación).` : 'Niveles dentro de rango.';
+      // tendencia: comparar primer vs último
+      const trend = arr[arr.length-1] > arr[0] ? 'Subiendo' : (arr[arr.length-1] < arr[0] ? 'Bajando' : 'Estable');
+      out.innerHTML = `N=${arr.length}. Min: ${min} m — Max: ${max} m — Prom: ${avg} m. Tendencia: ${trend}. ${alertMsg}`;
+    }
+
+    // ---------- SALUD ----------
+    function clasificarPresion(){
+      const s=parseInt(document.getElementById('sysInput').value); const d=parseInt(document.getElementById('diaInput').value); const out=document.getElementById('presionResult');
+      if(isNaN(s)||isNaN(d)){out.textContent='Ingrese valores válidos.';return}
+      let cat='', risk='';
+      if(s<120 && d<80) {cat='Normal'; risk='Riesgo bajo.'}
+      else if(s<130 && d<80){cat='Elevada (Prehipertensión)'; risk='Vigilar y estilo de vida.'}
+      else if((s>=130 && s<=139) || (d>=80 && d<=89)){cat='HTA grado 1'; risk='Consultar médico.'}
+      else if(s>=140 || d>=90){cat='HTA grado 2'; risk='Atención médica requerida.'}
+      out.innerHTML = `<strong>${cat}</strong> — Sist: ${s} / Dia: ${d}. ${risk}`;
+    }
+
+    function procesarTemps(){
+      const raw=document.getElementById('tempsInput').value.trim(); const out=document.getElementById('tempsResult');
+      if(!raw){out.textContent='Ingrese temperaturas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const avg=(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2); const max=Math.max(...arr);
+      const feverCount = arr.filter(t=>t>=38).length;
+      out.innerHTML = `N=${arr.length}. Prom: ${avg}°C — Máx: ${max}°C. Pacientes con fiebre (>=38°C): ${feverCount}.`;
+    }
+
+    function contarFiebre(){
+      const raw=document.getElementById('feverInput').value.trim(); const out=document.getElementById('feverResult');
+      if(!raw){out.textContent='Ingrese temperaturas.';return}
+      const arr=raw.split(',').map(s=>parseFloat(s)).filter(x=>!isNaN(x)); const stopIndex=arr.indexOf(0); const use = stopIndex===-1? arr : arr.slice(0,stopIndex);
+      const count = use.filter(t=>t>=38).length; const high = use.filter(t=>t>=39 && t<=40).length;
+      out.innerHTML = `Registradas ${use.length}. Con fiebre >=38°C: ${count}. Fiebre alta (39–40°C): ${high}.`;
+    }
+
+    function clasificarTriage(){
+      const code=parseInt(document.getElementById('triageInput').value); const out=document.getElementById('triageResult');
+      if(isNaN(code)){out.textContent='Ingrese código 1-4.';return}
+      let cat='', eta='';
+      switch(code){
+        case 1: cat='Rojo (emergencia)'; eta='Atención inmediata (0-5 min)'; break;
+        case 2: cat='Amarillo (prioritario)'; eta='Evaluación en 15-30 min'; break;
+        case 3: cat='Verde (no urgente)'; eta='Atención en horas'; break;
+        case 4: cat='Azul (no urgencias)'; eta='Programado o consulta externa'; break;
+        default: out.textContent='Código fuera de rango.'; return;
+      }
+      out.innerHTML = `<strong>${cat}</strong>. Tiempo estimado: ${eta}.`;
+    }
+
+    function procesarSpO2(){
+      const raw=document.getElementById('spo2Input').value.trim(); const out=document.getElementById('spo2Result');
+      if(!raw){out.textContent='Ingrese valores SpO2.';return}
+      const arr=raw.split(',').map(s=>parseInt(s)).filter(x=>!isNaN(x)); if(!arr.length){out.textContent='No hay números.';return}
+      const min=Math.min(...arr); const max=Math.max(...arr); const avg=(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1);
+      let alertMsg = min<90 ? `ALERTA: hay mediciones por debajo de 90% (mín ${min}%).` : 'Saturación dentro de rango aceptable.';
+      out.innerHTML = `N=${arr.length}. Min: ${min}% — Max: ${max}% — Prom: ${avg}%. ${alertMsg}`;
+    }
+
+    // Optional: smooth scroll to anchors and set active menu link
+    document.querySelectorAll('nav.menu a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault(); document.querySelectorAll('nav.menu a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active'); const id=a.getAttribute('href').slice(1); document.getElementById(id).scrollIntoView({behavior:'smooth'});
+      })
+    });
+
+  </script>
+</body>
+</html>
